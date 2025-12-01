@@ -1,0 +1,126 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ product.name }} - Product Detail</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', Arial, sans-serif;
+            background: #faf8ff;
+            color: #333;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 50px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+
+        .back-btn {
+            text-decoration: none;
+            color: #7a68f0;
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .product-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .product-image {
+            width: 350px;
+            height: 350px;
+            object-fit: cover;
+            object-position: center;
+            border-radius: 18px;
+            background: #e6e6e6;
+        }
+
+        .product-info {
+            max-width: 400px;
+        }
+
+        .product-name {
+            font-size: 30px;
+            font-weight: 700;
+            color: #5a4bcf;
+            margin-bottom: 15px;
+        }
+
+        .product-description {
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            color: #444;
+        }
+
+        .product-price {
+            font-size: 24px;
+            font-weight: 600;
+            color: #7a68f0;
+            margin-bottom: 25px;
+        }
+
+        .buy-btn {
+            display: inline-block;
+            padding: 12px 20px;
+            background: #7a68f0;
+            color: white;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .buy-btn:hover {
+            background: #5a4bcf;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <a href = "{%url 'add_to_cart' product.pk %}" class = "buy-btn">Add to Cart</a>
+
+        <div class="product-wrapper">
+
+            {% if product.image %}
+                <img src="{{ product.image.url }}" alt="{{ product.name }}" class="product-image">
+            {% else %}
+                <div class="product-image"></div>
+            {% endif %}
+
+            <div class="product-info">
+                <div class="product-name">{{ product.name }}</div>
+
+                <div class="product-description">
+                    {{ product.description }}
+                </div>
+
+                <div class="product-price">
+                    ${{ product.price }}
+                </div>
+
+                <a href= "Buy Now" class="buy-btn">Buy Now</a>
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html> 
